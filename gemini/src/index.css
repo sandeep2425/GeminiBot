@@ -1,0 +1,230 @@
+/* Add fonts (Google Fonts import) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg-1:#071127;
+  --bg-2:#0e2736;
+  --card:#0f1724;
+  --glass: rgba(255,255,255,0.04);
+  --accent-1:#ff7a18;
+  --accent-2:#00d4ff;
+  --accent-3:#e52e71;
+  --accent-4:#7c4dff;
+  --muted:rgba(255,255,255,0.78);
+  --radius:14px;
+  --max-width:920px;
+  --gap:18px;
+  --shadow-1: 0 10px 30px rgba(2,6,23,0.6);
+  --shadow-2: 0 18px 50px rgba(12,22,40,0.6);
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", "Inter", "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  background:
+    radial-gradient(900px 420px at 8% 12%, rgba(255,122,24,0.06), transparent),
+    radial-gradient(700px 300px at 92% 86%, rgba(0,212,255,0.04), transparent),
+    linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color:#e9f0f7;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  padding:48px 20px;
+  display:flex;
+  align-items:start;
+  justify-content:center;
+  gap:var(--gap);
+}
+
+/* App wrapper */
+.app-wrap{
+  width:100%;
+  max-width:var(--max-width);
+}
+
+/* Header */
+header{
+  text-align:left;
+  margin-bottom:18px;
+}
+header h1{
+  margin:0 0 6px 0;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:0.6px;
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-3),var(--accent-2));
+  background-size: 300% 100%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: headerShift 6s linear infinite;
+}
+header p{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Main card */
+.container{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+  border-radius:calc(var(--radius) + 8px);
+  padding:22px;
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(8px) saturate(1.05);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+}
+.container:hover{ transform: translateY(-6px); box-shadow: 0 30px 80px rgba(10,20,40,0.65); }
+
+/* Q&A area */
+.qna{
+  display:flex;
+  flex-direction:row;
+  gap:16px;
+  align-items:flex-start;
+}
+.question{
+  flex:1;
+}
+
+/* Enhanced textarea styling */
+.question textarea{
+  width:100%;
+  min-height:160px; /* increased height */
+  max-height:56vh;
+  resize:vertical;
+  padding:16px 18px; /* larger padding */
+  border-radius:16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    linear-gradient(120deg, rgba(124,77,255,0.03), rgba(229,46,113,0.02));
+  color:#fff;
+  font-size:15px;
+  line-height:1.45;
+  outline:none;
+  transition: box-shadow .18s ease, transform .14s ease, border-color .18s;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.02),
+    0 8px 30px rgba(12,22,40,0.5); /* deeper shadow */
+  caret-color: var(--accent-2);
+  -webkit-appearance:none;
+  scrollbar-width: thin;
+}
+
+/* placeholder color with subtle animation */
+.question textarea::placeholder{
+  color: rgba(255,255,255,0.52);
+  opacity:0.95;
+  font-style:italic;
+  transition: opacity .2s;
+}
+.question textarea:focus::placeholder{ opacity:0.6; }
+
+/* focus state with colorful glow and ring */
+.question textarea:focus{
+  box-shadow:
+    0 12px 40px rgba(0,120,255,0.10),
+    0 6px 20px rgba(229,46,113,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  transform: translateY(-3px);
+  border-color: rgba(124,77,255,0.28);
+  outline: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+    linear-gradient(120deg, rgba(124,77,255,0.06), rgba(0,212,255,0.03));
+}
+
+/* subtle animated border shimmer */
+.question textarea::after{ display:none; } /* reserved for future pseudo effects */
+
+/* Submit column */
+.submit{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:flex-end;
+  width:140px;
+}
+.submit button{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  color:#021224;
+  box-shadow:
+    0 12px 30px rgba(229,46,113,0.12),
+    0 6px 18px rgba(0,0,0,0.45),
+    0 2px 8px rgba(124,77,255,0.06);
+  transition: transform .14s ease, box-shadow .16s ease;
+}
+.submit button:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 22px 64px rgba(124,77,255,0.12); }
+.submit button:active{ transform: translateY(-2px); }
+
+/* Answer area */
+.answer{
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  background:
+    linear-gradient(180deg, rgba(6,10,18,0.22), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-size:15px;
+  min-height:84px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.answer:hover{ transform: translateY(-4px); box-shadow: 0 18px 60px rgba(2,6,23,0.55); }
+
+/* Utility & responsive */
+.small{ font-size:13px; color:var(--muted) }
+:focus{ outline: 3px solid rgba(0,120,255,0.12); outline-offset:2px; border-radius:8px; }
+
+/* small animated header gradient */
+@keyframes headerShift{
+  0%{ background-position:0% 50% }
+  50%{ background-position:100% 50% }
+  100%{ background-position:0% 50% }
+}
+
+/* responsive */
+@media (max-width:880px){
+  body{ padding:28px 16px; }
+  .qna{ flex-direction:column; }
+  .submit{ width:100%; flex-direction:row; justify-content:space-between; }
+  .submit button{ width:48%; }
+  header h1{ font-size:22px; }
+}
+@media (max-width:480px){
+  header h1{ font-size:18px; }
+  .question textarea{ min-height:120px; font-size:14px; }
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323232;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  animation: fadeInOut 2s ease forwards;
+  z-index: 9999;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+}
